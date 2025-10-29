@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hoops-edge"
+version = "0.1.0"
+description = "Terminal app that ranks NBA bets by profitability"
+authors = [{ name = "hoops-edge" }]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.31.0",
+  "nba_api>=1.5.1",
+  "python-dotenv>=1.0.1"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+]
+
+[project.urls]
+Homepage = "https://github.com/willbo114-dot/hoops-edge"
+
+# Tell setuptools what to package (avoid treating `outputs/` as a package)
+[tool.setuptools]
+packages = { find = { include = ["hoops_edge*"], exclude = ["tests*", "outputs*", "scripts*", "docs*", ".venv*", "venv*"] } }

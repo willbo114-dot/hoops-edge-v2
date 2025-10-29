@@ -1,0 +1,6 @@
+requests>=2.31.0
+nba_api>=1.5.1
+python-dotenv>=1.0.1
+
+[dev]
+pytest
